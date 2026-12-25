@@ -1,0 +1,11 @@
+{
+  "name": "suverana",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "node setup.js",
+    "dev": "npm run dev --prefix suverana-web",
+    "build": "npm run build --prefix suverana-web",
+    "preview": "npm run preview --prefix suverana-web"
+  }
+}

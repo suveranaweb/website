@@ -1,0 +1,19 @@
+# The main site's build also builds demo1-demo5 into suverana-web/dist/demoN/,
+# so every project's packages must be installed first.
+[build]
+  command = "npm run setup && npm run build"
+  publish = "suverana-web/dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# File names in these folders contain a content hash, so they can be cached forever.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/:demo/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

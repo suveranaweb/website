@@ -1,0 +1,407 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #0a0a0a;
+  --color-panel: #111111;
+  --color-line: #222222;
+  --color-accent: #0d4230; /* fills */
+  --color-on-accent: #f5f5f5; /* text on an accent fill */
+  --color-accent-text: #3f9673; /* text, icons and thin marks: lighter, to read on black */
+  --color-error: #b3261e; /* form errors, on the light theme */
+  --color-paper: #f5f5f5; /* text */
+  --color-on-paper: #0a0a0a; /* text on a paper-coloured fill */
+  --color-raised: #161616; /* hovered or focused panel */
+  --color-edge: #4a4a4a; /* button outline */
+  --color-muted: #a3a3a3;
+
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+/* Travelling between sections, see travelTo() in lib/scroll.js.
+   --travel is 1 when moving down the page and -1 when moving up. */
+::view-transition {
+  background: #737373; /* reads against both the dark and the light sections */
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: 1.35s both;
+}
+
+::view-transition-old(root) {
+  animation-name: travel-leave;
+}
+
+::view-transition-new(root) {
+  animation-name: travel-arrive;
+}
+
+@keyframes travel-leave {
+  0% {
+    transform: none;
+    clip-path: inset(0 round 0);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+  }
+  32% {
+    transform: scale(0.86);
+    clip-path: inset(0 round 1.75rem);
+    animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+  }
+  70%,
+  100% {
+    transform: translateY(calc(var(--travel) * -100%)) scale(0.86);
+    clip-path: inset(0 round 1.75rem);
+  }
+}
+
+@keyframes travel-arrive {
+  0%,
+  32% {
+    transform: translateY(calc(var(--travel) * 100%)) scale(0.86);
+    clip-path: inset(0 round 1.75rem);
+    animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+  }
+  70% {
+    transform: scale(0.86);
+    clip-path: inset(0 round 1.75rem);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.1, 1);
+  }
+  100% {
+    transform: none;
+    clip-path: inset(0 round 0);
+  }
+}
+
+@layer base {
+  /* The page still scrolls, only the bar is hidden. */
+  html {
+    scrollbar-width: none;
+  }
+
+  html::-webkit-scrollbar {
+    display: none;
+  }
+
+  html {
+    background: var(--color-ink);
+    color-scheme: dark;
+  }
+
+  body {
+    @apply text-paper font-sans antialiased;
+  }
+
+  /* Static dot grid, used only when the WebGL background cannot run. */
+  html:not(.has-field) body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    background-image: radial-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  [tabindex='-1']:focus-visible {
+    outline: none;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent-text);
+    outline-offset: 4px;
+  }
+}
+
+@layer components {
+  /* Everything after the process section. */
+  .theme-light {
+    --color-panel: #ffffff;
+    --color-line: #c9c9c9;
+    --color-accent-text: #0d4230;
+    --color-paper: #0a0a0a;
+    --color-on-paper: #f5f5f5;
+    --color-muted: #505050;
+    --color-raised: #f3f3f3;
+    --color-edge: #8a8a8a;
+
+    color: var(--color-paper);
+    color-scheme: light;
+  }
+
+  /* While a card zooms to full screen the stage covers the header, and all but the cards fades. */
+  .reel-stage[data-zooming] {
+    z-index: 50;
+
+    & > :not(canvas) {
+      opacity: 0 !important;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    & > canvas {
+      position: fixed;
+      height: 100%;
+    }
+  }
+
+  /* Bounded by width and height, so three lines always fit above the fold. */
+  .hero-title {
+    font-size: clamp(2.75rem, min(16.5vw, 15svh), 8rem);
+    line-height: 0.96;
+    letter-spacing: -0.055em;
+  }
+
+  @media (width >= 64rem) {
+    .hero-title {
+      font-size: clamp(4rem, min(11.5vw, 20svh), 14rem);
+    }
+  }
+
+  /* Header buttons: a circle whose label unfolds sideways. */
+  .pill {
+    @apply pointer-events-auto flex h-12 cursor-pointer items-center rounded-full border border-[#333] bg-[#161616] text-sm font-semibold whitespace-nowrap text-paper;
+    transition:
+      background-color 0.3s,
+      color 0.3s,
+      border-color 0.3s,
+      opacity 0.3s;
+  }
+
+  .pill-icon {
+    @apply grid size-[2.875rem] shrink-0 place-items-center;
+  }
+
+  .pill-label {
+    display: grid;
+    grid-template-columns: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-columns 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.25s;
+
+    & > span {
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    & > span::after {
+      content: '';
+      display: inline-block;
+      width: 1.125rem;
+    }
+  }
+
+  .pill:is([data-open], :focus-visible) .pill-label {
+    grid-template-columns: 1fr;
+    opacity: 1;
+  }
+
+  .pill-accent {
+    @apply border-accent bg-accent text-on-accent;
+  }
+
+  /* The narrowest phones have no room for this label next to the wordmark. */
+  @media (width < 22rem) {
+    .pill-accent .pill-label {
+      display: none;
+    }
+  }
+
+  .pill-logo {
+    @apply font-display text-xl font-bold;
+
+    /* Tucks UVERANA against the S so the open pill reads as one word. */
+    & .pill-label {
+      margin-left: -1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    &:not([data-open], :hover, :focus-visible) .pill-label {
+      margin-left: 0;
+    }
+  }
+
+  @media (hover: hover) {
+    .pill:hover {
+      @apply border-paper bg-paper text-ink;
+
+      & .pill-label {
+        grid-template-columns: 1fr;
+        opacity: 1;
+      }
+    }
+
+    /* The other buttons step back while one is in use. */
+    .pill-row:has(.pill:hover) .pill:not(:hover, [aria-expanded='true']) {
+      opacity: 0.55;
+    }
+  }
+
+  /* The menu button becomes the panel's close button. */
+  .pill-menu {
+    position: relative;
+    margin-left: auto;
+
+    &[aria-expanded='true'] {
+      @apply border-transparent bg-transparent text-paper;
+
+      & .pill-label {
+        grid-template-columns: 0fr;
+        opacity: 0;
+      }
+    }
+  }
+
+  .menu-dots {
+    position: relative;
+    display: block;
+    width: 0.875rem;
+    height: 0.875rem;
+    transition: rotate 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+
+    & i {
+      position: absolute;
+      width: 0.25rem;
+      height: 0.25rem;
+      border-radius: 1rem;
+      background: currentColor;
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    & i:nth-child(1) {
+      top: 0.0625rem;
+      left: 0.0625rem;
+    }
+    & i:nth-child(2) {
+      top: 0.0625rem;
+      right: 0.0625rem;
+    }
+    & i:nth-child(3) {
+      bottom: 0.0625rem;
+      left: 0.0625rem;
+    }
+    & i:nth-child(4) {
+      right: 0.0625rem;
+      bottom: 0.0625rem;
+    }
+  }
+
+  .pill-menu:hover .menu-dots {
+    rotate: 90deg;
+  }
+
+  /* Four dots stretch into the two strokes of an X. */
+  .pill-menu[aria-expanded='true'] .menu-dots {
+    rotate: 45deg;
+
+    & i {
+      width: 1.125rem;
+      height: 0.125rem;
+      top: 0.375rem;
+      right: auto;
+      bottom: auto;
+      left: -0.125rem;
+    }
+
+    & i:nth-child(even) {
+      rotate: 90deg;
+    }
+  }
+
+  /* Grows out of the button's own circle. */
+  .menu-panel {
+    visibility: hidden;
+    clip-path: inset(0 0 calc(100% - 3rem) calc(100% - 3rem) round 1.5rem);
+    border-radius: 1.5rem;
+    transition:
+      clip-path 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s 0.4s;
+
+    &[data-open] {
+      visibility: visible;
+      clip-path: inset(0 round 1.5rem);
+      transition-delay: 0s;
+    }
+  }
+
+  .menu-item {
+    opacity: 0;
+    translate: 0 0.75rem;
+    transition:
+      opacity 0.2s,
+      translate 0.2s;
+
+    [data-open] > ul > & {
+      opacity: 1;
+      translate: 0 0;
+      transition:
+        opacity 0.4s calc(0.1s + var(--i) * 0.045s),
+        translate 0.6s cubic-bezier(0.22, 1, 0.36, 1) calc(0.1s + var(--i) * 0.045s);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pill,
+    .pill-label,
+    .menu-panel,
+    .menu-item,
+    .menu-dots,
+    .menu-dots i {
+      transition: none !important;
+    }
+  }
+
+  .section-title {
+    font-size: clamp(3rem, 9vw, 8rem);
+    line-height: 0.96;
+    letter-spacing: -0.05em;
+  }
+
+  .btn {
+    @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 border px-4 text-sm sm:px-6 font-semibold transition-colors;
+  }
+
+  .btn-primary {
+    @apply border-accent bg-accent text-on-accent hover:border-paper hover:bg-paper hover:text-on-paper aria-disabled:cursor-wait aria-disabled:opacity-60;
+  }
+
+  .btn-ghost {
+    @apply border-edge text-paper hover:border-paper;
+  }
+
+  /* Form cells: the whole cell lights up, since the inputs have no box of their own. */
+  .field {
+    @apply bg-panel transition-colors hover:bg-raised;
+
+    &:focus-within {
+      @apply relative z-10 bg-raised outline-2 outline-accent-text;
+    }
+
+    &[data-invalid] {
+      box-shadow: inset 2px 0 0 var(--color-error);
+    }
+  }
+
+  .field-control {
+    @apply w-full bg-transparent px-5 pt-1.5 pb-4 text-lg text-paper outline-none lg:px-7 lg:pb-5;
+
+    & option {
+      @apply bg-panel text-paper;
+    }
+  }
+
+  /* Clips each line for the reveal while leaving room for descenders. */
+  .line-mask {
+    display: block;
+    overflow: hidden;
+    padding: 0 0.06em 0.2em;
+    margin: 0 -0.06em -0.2em;
+  }
+}

@@ -1,0 +1,127 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-navy: #0f172a;
+  --color-navy-soft: #1e293b;
+  --color-mist: #f4f6f9;
+  --color-line: #dde3ec;
+  --color-body: #475569;
+  --color-cobalt: #2563eb;
+  --color-cobalt-dark: #1d4ed8;
+  --color-sky: #93c5fd;
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    @apply bg-white font-sans text-body antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-navy;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button,
+  summary {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cobalt);
+    outline-offset: 3px;
+  }
+
+  .on-navy :focus-visible {
+    outline-color: #fff;
+  }
+
+  .on-navy .light-panel :focus-visible {
+    outline-color: var(--color-cobalt);
+  }
+
+  ::selection {
+    background: var(--color-cobalt);
+    color: #fff;
+  }
+}
+
+@utility wrap {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}
+
+@utility section-title {
+  @apply text-[1.75rem] leading-tight font-bold tracking-tight sm:text-4xl;
+}
+
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-6 py-3 text-center font-semibold transition-colors duration-200;
+}
+
+@utility btn-primary {
+  @apply bg-cobalt text-white hover:bg-cobalt-dark;
+}
+
+@utility btn-outline {
+  @apply border border-slate-300 bg-white text-navy hover:border-navy;
+}
+
+@utility field {
+  @apply block min-h-12 w-full rounded-md border border-slate-400 bg-white px-3.5 py-2.5 text-base text-navy transition-colors placeholder:text-slate-500 hover:border-slate-500 focus:border-cobalt focus:outline-2 focus:outline-offset-0 focus:outline-cobalt aria-invalid:border-red-600;
+}
+
+/* Harmonika: višina se animira prek grid-template-rows, brez merjenja v JS. */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+}
+
+.accordion-panel[data-open='true'] {
+  grid-template-rows: 1fr;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .accordion-panel {
+    transition: grid-template-rows 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+dialog::backdrop {
+  background: rgb(15 23 42 / 0.6);
+}
+
+/* Prostor za strešice in spodnje poteze črk, ki bi jih maska vrstice odrezala. */
+.split-line-mask {
+  margin-block: -0.16em;
+}
+
+.split-line {
+  padding-block: 0.16em;
+}

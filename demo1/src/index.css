@@ -1,0 +1,136 @@
+@import 'tailwindcss';
+
+/* Dvostolpčna postavitev: računalnik ALI ležeč telefon. Enak pogoj je v useMotion.js. */
+@custom-variant wide {
+  @media (min-width: 1024px), (min-width: 640px) and (max-height: 520px) {
+    @slot;
+  }
+}
+@custom-variant short (@media (min-width: 640px) and (max-height: 520px));
+
+@theme {
+  --color-ink: #111315;
+  --color-ink-2: #1b1e21;
+  --color-ink-3: #2c3034;
+  --color-paper: #f7f7f5;
+  --color-line: #dcdcd7;
+  --color-muted: #555b61;
+  --color-accent: #f56e0f;
+  --color-accent-hover: #ff8630;
+  /* Temnejša oranžna za besedilo na svetli podlagi (kontrast AA). */
+  --color-accent-deep: #b34700;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5.5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-ink font-sans text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-bold tracking-tight text-balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button,
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+@utility wrap {
+  @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+}
+@utility section-y {
+  @apply py-20 lg:py-28;
+}
+@utility section-title {
+  @apply text-[clamp(2.5rem,6.4vw,6rem)] leading-[0.98] tracking-[-0.045em];
+}
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-md px-6 py-3 font-semibold whitespace-nowrap transition-colors;
+}
+@utility btn-accent {
+  @apply bg-accent text-ink hover:bg-accent-hover;
+}
+@utility btn-outline {
+  @apply border border-white/30 text-white hover:border-white hover:bg-white/10;
+}
+@utility field {
+  @apply block min-h-12 w-full rounded-md border border-[#8b9096] bg-white px-4 py-3 text-base text-ink placeholder:text-[#6b7177];
+  &:focus {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 0;
+  }
+  &[aria-invalid='true'] {
+    border-color: #b42318;
+  }
+}
+
+@media (max-width: 767px) {
+  html {
+    scroll-padding-bottom: 5.5rem;
+  }
+  /* Med tipkanjem je zaslon zaradi tipkovnice majhen, zato vrstico umaknemo. */
+  body:has(form :is(input:not([type='file']), textarea, select):focus) .mobile-bar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  .rain {
+    animation: rain 0.7s linear infinite;
+  }
+  .bubbles {
+    animation: bubbles 4s linear infinite;
+  }
+  .wave {
+    animation: wave 5s linear infinite;
+  }
+}
+/* Perforiran spodnji rob delovnega naloga. */
+.sheet {
+  --z: 14px;
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--z)) no-repeat,
+    conic-gradient(from -45deg at bottom, #000 90deg, #0000 0) bottom / calc(var(--z) * 2) var(--z) repeat-x;
+}
+.meter-digit::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(0 0 0 / 0.28), transparent 26% 74%, rgb(0 0 0 / 0.28));
+}
+
+@keyframes rain {
+  to {
+    stroke-dashoffset: -80;
+  }
+}
+@keyframes bubbles {
+  from {
+    transform: translateY(120px);
+  }
+  to {
+    transform: translateY(-160px);
+  }
+}
+@keyframes wave {
+  to {
+    transform: translateX(250px);
+  }
+}

@@ -1,0 +1,84 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-cream: #faf7f2;
+  --color-sand: #f1ece4;
+  --color-line: #ddd3c6;
+  --color-ink: #231f1d;
+  --color-muted: #655b54;
+  --color-accent: #9c6b50;
+  --color-accent-deep: #7f543d;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+/* Lepljive scene: samo ob dovolj visokem zaslonu in brez omejitve gibanja. */
+@custom-variant tall (@media (min-height: 560px) and (prefers-reduced-motion: no-preference));
+
+/* Hero v dveh stolpcih: širok in ležeč zaslon. */
+@custom-variant wide (@media (min-width: 64rem) and (min-aspect-ratio: 1/1));
+
+@layer base {
+  html {
+    scroll-padding-top: 4.5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-normal text-balance;
+  }
+  button,
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: #e3cdbf;
+  }
+}
+
+@utility wrap {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}
+@utility section-title {
+  @apply text-3xl leading-[1.18] sm:text-[2.625rem];
+}
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-[0.9375rem] font-medium whitespace-nowrap transition-colors duration-300;
+}
+@utility btn-primary {
+  @apply bg-accent text-white hover:bg-accent-deep;
+}
+@utility btn-quiet {
+  @apply border border-ink/25 text-ink hover:border-ink hover:bg-ink hover:text-cream;
+}
+@utility field {
+  @apply min-h-12 w-full rounded-lg border border-[#a3968a] bg-white px-4 py-3 text-base text-ink transition-colors placeholder:text-muted/80 hover:border-ink aria-invalid:border-[#a23b2a];
+}
+
+/* Portreti: oči so zaprte, dokler jih drsenje ne prebudi. */
+.eyes-open {
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.eyes-closed {
+  transition: opacity 0.35s;
+}
+.awake .eyes-open {
+  opacity: 1;
+}
+.awake .eyes-closed {
+  opacity: 0;
+}

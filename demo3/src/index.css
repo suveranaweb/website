@@ -1,0 +1,91 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-night: #1c1e1b;
+  --color-moss: #282c26;
+  --color-sage: #b9bdaf;
+  --color-paper: #f9f7f2;
+  --color-linen: #efeadf;
+  --color-line: #d9d2c3;
+  --color-ink: #1c1e1b;
+  --color-muted: #5b5d54;
+  --color-amber: #c86d3b;
+  --color-amber-light: #e08a57;
+  --color-amber-deep: #9a4b22;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+/* Lepljive scene: samo ob dovolj visokem zaslonu in brez omejitve gibanja. */
+@custom-variant tall (@media (min-height: 560px) and (prefers-reduced-motion: no-preference));
+
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-balance;
+  }
+  button,
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: #eec7ae;
+    color: #1c1e1b;
+  }
+}
+
+@utility wrap {
+  @apply mx-auto w-full max-w-[78rem] px-5 sm:px-8;
+}
+@utility section {
+  @apply py-20 lg:py-28;
+}
+@utility section-title {
+  @apply text-[clamp(2.75rem,1.6rem+5vw,6rem)] leading-[1.02] font-medium tracking-[-0.02em];
+}
+/* Temno besedilo na jantarju: belo ne doseže kontrasta 4,5 : 1. */
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-6 text-[0.9375rem] font-semibold whitespace-nowrap transition-colors duration-200;
+}
+@utility btn-amber {
+  @apply bg-amber text-night hover:bg-amber-light;
+}
+@utility btn-ghost {
+  @apply border border-paper/35 text-paper hover:border-paper hover:bg-paper hover:text-night;
+}
+@utility field {
+  @apply min-h-12 w-full rounded-md border border-[#8f8c80] bg-white px-3.5 py-2.5 text-base text-ink transition-colors placeholder:text-muted/80 hover:border-ink disabled:cursor-not-allowed disabled:border-line disabled:bg-linen disabled:text-muted aria-invalid:border-[#a8321f];
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Maska vrstic pri razkritju naslovov: prostor za strešice in repke črk. */
+.line-mask {
+  padding-block: 0.22em;
+  margin-block: -0.22em;
+}
+
+dialog::backdrop {
+  background: rgb(28 30 27 / 0.7);
+}
