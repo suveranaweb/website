@@ -1,0 +1,10 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  // Must match the Worker's name in the Cloudflare dashboard.
+  "name": "website",
+  "compatibility_date": "2026-12-17",
+  // Only the built site is uploaded; it already contains demo1-demo5.
+  "assets": {
+    "directory": "./suverana-web/dist"
+  }
+}
