@@ -27,15 +27,15 @@
 ::view-transition-old(root),
 ::view-transition-new(root) {
   mix-blend-mode: normal;
-  animation: 1.35s both;
 }
 
 ::view-transition-old(root) {
-  animation-name: travel-leave;
+  /* Name and timing together: the build turns a shorthand without a name into "none". */
+  animation: travel-leave 1.35s both;
 }
 
 ::view-transition-new(root) {
-  animation-name: travel-arrive;
+  animation: travel-arrive 1.35s both;
 }
 
 @keyframes travel-leave {
