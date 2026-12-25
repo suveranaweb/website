@@ -20,6 +20,7 @@
 
 @layer base {
   html {
+    color-scheme: only light; /* Barve so določene: brskalnik jih v temnem načinu ne sme obračati. */
     scrollbar-gutter: stable;
     -webkit-text-size-adjust: 100%;
   }

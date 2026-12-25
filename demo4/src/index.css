@@ -16,6 +16,7 @@
 
 @layer base {
   html {
+    color-scheme: only light; /* Barve so določene: brskalnik jih v temnem načinu ne sme obračati. */
     scroll-padding-top: 5.5rem;
     -webkit-text-size-adjust: 100%;
   }

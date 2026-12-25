@@ -132,7 +132,7 @@
     --color-edge: #8a8a8a;
 
     color: var(--color-paper);
-    color-scheme: light;
+    color-scheme: only light; /* "only" stops browsers with forced dark mode from recolouring the text */
   }
 
   /* While a card zooms to full screen the stage covers the header, and all but the cards fades. */

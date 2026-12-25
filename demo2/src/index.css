@@ -20,6 +20,7 @@
 
 @layer base {
   html {
+    color-scheme: only light; /* Barve so določene: brskalnik jih v temnem načinu ne sme obračati. */
     scroll-padding-top: 4.5rem;
     -webkit-tap-highlight-color: transparent;
   }
