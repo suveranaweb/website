@@ -208,7 +208,8 @@ function CoilReel({ onPick }) {
   }
   const goTo = (i) => scrollToTarget(scrollOf(i))
 
-  // The cards move sideways, so a sideways swipe moves them too, by scrolling the
+  // The next card comes in from the left, so a swipe to the right moves on and the
+  // cards follow the finger. It works by scrolling the
   // page. The stage has touch-action: pan-y, so the browser keeps vertical swipes
   // for itself and cancels the pointer when one starts.
   const swipe = useRef(null)
@@ -232,7 +233,7 @@ function CoilReel({ onPick }) {
     s.phase = gsap.utils.clamp(
       Math.min(s.from, -0.2),
       Math.max(s.from, LAST + 0.2),
-      s.from - dx / (window.innerWidth * SWIPE_CARD),
+      s.from + dx / (window.innerWidth * SWIPE_CARD),
     )
     dragTo(scrollOf(s.phase))
   }
