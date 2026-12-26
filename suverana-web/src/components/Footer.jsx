@@ -1,7 +1,6 @@
-// Placeholder links: set href once the pages exist.
 const LINKS = [
   { label: 'Politika zasebnosti', href: '/politika-zasebnosti/' },
-  { label: 'Pogoji uporabe', href: null },
+  { label: 'Pogoji uporabe', href: '/pogoji-uporabe/' },
 ]
 
 export default function Footer() {
@@ -11,11 +10,7 @@ export default function Footer() {
       <ul className="flex flex-wrap gap-x-8 gap-y-3">
         {LINKS.map((link) => (
           <li key={link.label}>
-            <a
-              href={link.href ?? '#'}
-              onClick={link.href ? undefined : (e) => e.preventDefault()}
-              className="transition-colors hover:text-paper"
-            >
+            <a href={link.href} className="transition-colors hover:text-paper">
               {link.label}
             </a>
           </li>
