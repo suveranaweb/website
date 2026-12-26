@@ -49,14 +49,18 @@ export default function App() {
         const timeout = new Promise((resolve) => setTimeout(resolve, 1000))
         Promise.race([document.fonts.ready, timeout]).then(() => {
           if (cancelled) return
-          if (returnTo === null) {
+          // Opened through a link to a section, such as /#cene. Not on a reload,
+          // where the browser puts the visitor back by itself.
+          const [visit] = performance.getEntriesByType('navigation')
+          const linked = visit?.type === 'navigate' && document.getElementById(window.location.hash.slice(1))
+          if (returnTo === null && !linked) {
             intro.play()
             return
           }
-          // Back from a demo: no opening sequence, straight to where they left.
+          // There, or back from a demo: no opening sequence, straight to the place.
           intro.progress(1)
           ScrollTrigger.refresh()
-          jumpTo(returnTo)
+          jumpTo(returnTo ?? linked.getBoundingClientRect().top + window.scrollY)
         })
 
         // Late fonts change text heights, which moves every trigger below.

@@ -73,7 +73,7 @@ export default function Loader({ ref }) {
   }))
 
   return (
-    <div ref={root} aria-hidden="true" className="fixed inset-0 z-60 motion-reduce:hidden">
+    <div ref={root} data-loader aria-hidden="true" className="fixed inset-0 z-60 motion-reduce:hidden">
       <div ref={screen} className="absolute inset-0 flex flex-col justify-between bg-ink p-5 lg:p-10">
         <p className="self-end font-display text-2xl font-bold text-accent-text tabular-nums lg:text-4xl">
           <span ref={count}>0</span>

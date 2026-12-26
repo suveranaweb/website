@@ -4,7 +4,7 @@ import { LayoutGrid, MessageCircle } from 'lucide-react'
 const LINKS = [
   { label: 'Kako deluje', id: 'kako-deluje' },
   { label: 'Primeri', id: 'primeri' },
-  { label: 'Cene', id: 'cene' },
+  { label: 'Cena', id: 'cene' },
   { label: 'FAQ', id: 'faq' },
   { label: 'Kontakt', id: 'kontakt' },
 ]

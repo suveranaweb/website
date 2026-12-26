@@ -61,34 +61,18 @@ export const TEMPLATES = [
   },
 ]
 
-// PLACEHOLDER prices and scope: edit before launch.
-export const PLANS = [
-  {
-    name: 'Osnovna stran',
-    price: '490 €',
-    text: 'Za podjetja, ki potrebujejo urejeno in hitro predstavitev.',
-    features: [
-      'Eden izmed 5 dizajnov',
-      'Vaše besedilo, fotografije in barve',
-      'Prilagojeno za telefon in tablico',
-      'Kontaktni obrazec in zemljevid',
-      'Objava na vaši domeni',
-    ],
-  },
-  {
-    name: 'Napredna stran z animacijami',
-    price: '890 €',
-    text: 'Za podjetja, ki želijo izstopati že ob prvem obisku.',
-    features: [
-      'Vse iz osnovne strani',
-      'Animacije ob nalaganju in pomikanju',
-      'Do 5 podstrani',
-      'Galerija ali predstavitev projektov',
-      'Osnovna optimizacija za Google',
-    ],
-    featured: true,
-  },
-]
+// Single offer; the price is a starting price ("od").
+export const PRICE = {
+  amount: '300 €',
+  text: 'Izdelava spletne strani za podjetja, ki potrebujejo urejeno in hitro predstavitev.',
+  features: [
+    'Eden izmed 5 dizajnov',
+    'Vaše besedilo, fotografije in barve',
+    'Prilagojeno za telefon in tablico',
+    'Kontaktni obrazec in zemljevid',
+    'Objava na vaši domeni',
+  ],
+}
 
 export const FAQ = [
   {
@@ -104,10 +88,5 @@ export const FAQ = [
   {
     question: 'Ali bo stran dobro delovala na telefonu?',
     answer: 'Da. Vsi dizajni so prilagojeni telefonom, tablicam in računalnikom, delovanje pa preverimo pred objavo.',
-  },
-  {
-    question: 'Ali lahko stran pozneje spremenim?',
-    answer:
-      'Seveda. Sporočite nam, kaj želite spremeniti, in to uredimo namesto vas. Za večje spremembe, na primer nove podstrani, vam vnaprej pripravimo ponudbo.',
   },
 ]

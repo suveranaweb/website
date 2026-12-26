@@ -17,7 +17,8 @@ export default function Hero() {
             aria-hidden="true"
             className="pointer-events-none absolute top-[104%] left-[16%] aspect-square w-[104vw] lg:top-1/2 lg:right-[-5vw] lg:left-auto lg:w-[min(58vw,104svh)] lg:-translate-y-1/2"
           />
-          <h1 data-hero-title aria-label={HEADLINE.join(' ')} className="hero-title relative font-display font-bold">
+          <h1 data-hero-title className="hero-title relative font-display font-bold">
+            <span className="sr-only">{HEADLINE.join(' ')}</span>
             {/* Lines rise in on load, characters roll out on scroll: see App.jsx. */}
             {HEADLINE.map((line) => (
               <span key={line} aria-hidden="true" className="line-mask">
@@ -40,7 +41,7 @@ export default function Hero() {
           <ArrowDown aria-hidden="true" className="size-4" />
         </a>
         <a data-hero-foot href="#cene" className="btn btn-ghost bg-ink/70">
-          Cene
+          Cena
         </a>
         <div data-hero-foot className="ml-auto lg:ml-5">
           <a

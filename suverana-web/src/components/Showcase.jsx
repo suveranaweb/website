@@ -282,7 +282,7 @@ function StaticGrid({ onPick }) {
           <li key={template.id} className={`flex flex-col gap-5 ${i === 0 ? 'md:col-span-2' : ''}`}>
             <img
               src={template.image}
-              alt=""
+              alt={`Primer spletne strani: ${template.title}`}
               width="1440"
               height="900"
               loading="lazy"

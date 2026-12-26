@@ -1,0 +1,6 @@
+# The demos (/demo1/ to /demo5/) are kept out of search by their own noindex tag,
+# which crawlers can only read if they are allowed to open them.
+User-agent: *
+Allow: /
+
+Sitemap: https://suverana.si/sitemap.xml

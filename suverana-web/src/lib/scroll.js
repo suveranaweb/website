@@ -51,7 +51,7 @@ export function travelTo(target, gap = 0) {
 export const rememberPosition = () => history.replaceState({ returnTo: window.scrollY }, '')
 
 /** Set when this page was loaded again by going back from a demo. */
-export const returnTo = history.state?.returnTo ?? null
+export const returnTo = globalThis.history?.state?.returnTo ?? null
 if (returnTo !== null) history.replaceState(null, '')
 
 /** Moves without any animation. */
