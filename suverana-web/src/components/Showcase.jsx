@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { gsap, useGSAP } from '../lib/gsap.js'
 import { useRichMotion } from '../lib/useRichMotion.js'
 import { scrollToTarget, dragTo, pauseScroll, resumeScroll, rememberPosition } from '../lib/scroll.js'
@@ -304,6 +304,19 @@ function CoilReel({ onPick }) {
             </li>
           ))}
         </ul>
+
+        {/* The last card ends the reel: from here the page goes on downwards. */}
+        <a
+          href="#cene"
+          data-more
+          inert={active !== LAST}
+          className={`absolute bottom-12 left-1/2 flex min-h-11 -translate-x-1/2 items-center gap-2 px-4 text-sm font-semibold whitespace-nowrap transition-opacity duration-500 lg:bottom-13 ${
+            active === LAST ? '' : 'opacity-0'
+          }`}
+        >
+          Pomaknite se dol
+          <ArrowDown aria-hidden="true" className="size-4 animate-bounce text-accent-text" />
+        </a>
 
         <div data-ticks className="absolute inset-x-0 bottom-1 flex justify-center lg:bottom-2">
           {TEMPLATES.map((template, i) => (
