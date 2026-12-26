@@ -12,9 +12,15 @@ const positionOf = (target, gap) =>
   typeof target === 'number' ? target : target.getBoundingClientRect().top + window.scrollY - gap
 
 /** Smooth-scrolls when Lenis runs, jumps otherwise. Accepts an element or a y position. */
-export function scrollToTarget(target, gap = 0) {
+export function scrollToTarget(target, gap = 0, duration = 1.6) {
   const y = positionOf(target, gap)
-  if (lenis) lenis.scrollTo(y, { duration: 1.6, easing: (t) => 1 - (1 - t) ** 4, force: true })
+  if (lenis) lenis.scrollTo(y, { duration, easing: (t) => 1 - (1 - t) ** 4, force: true })
+  else window.scrollTo(0, y)
+}
+
+/** Follows a finger: no easing, and unlike jumpTo() the sections keep their inertia. */
+export function dragTo(y) {
+  if (lenis) lenis.scrollTo(y, { immediate: true, force: true })
   else window.scrollTo(0, y)
 }
 

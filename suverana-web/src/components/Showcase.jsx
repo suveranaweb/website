@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { gsap, useGSAP } from '../lib/gsap.js'
 import { useRichMotion } from '../lib/useRichMotion.js'
-import { scrollToTarget, pauseScroll, resumeScroll, rememberPosition } from '../lib/scroll.js'
+import { scrollToTarget, dragTo, pauseScroll, resumeScroll, rememberPosition } from '../lib/scroll.js'
 import { scene } from '../gl/scene.js'
 import { createCoil } from '../gl/coil.js'
 import { TEMPLATES } from '../data/site.js'
@@ -14,6 +14,8 @@ const LENGTH = 5.2
 const FIRST_PHASE = -2.15
 const LAST_PHASE = LAST + 0.3
 const MAX_SHEAR = 0.06
+const SWIPE_START = 10 // px before a touch counts as a sideways swipe
+const SWIPE_CARD = 0.6 // share of the screen width that moves the reel by one card
 
 const phaseAt = (u) => FIRST_PHASE + (u / LENGTH) * (LAST_PHASE - FIRST_PHASE)
 const positionOf = (phase) => ((phase - FIRST_PHASE) / (LAST_PHASE - FIRST_PHASE)) * LENGTH
@@ -197,11 +199,57 @@ function CoilReel({ onPick }) {
     zoomTo.current(e.currentTarget.getAttribute('href'))
   }
 
-  const goTo = (i) => {
+  /** Scroll position that brings card i to the front; fractions lie between cards. */
+  const scrollOf = (i) => {
     const travel = root.current.offsetHeight - stage.current.offsetHeight
     const top =
       root.current.getBoundingClientRect().top + window.scrollY - parseFloat(getComputedStyle(stage.current).top)
-    scrollToTarget(top + (positionOf(i) / LENGTH) * travel)
+    return top + (positionOf(i) / LENGTH) * travel
+  }
+  const goTo = (i) => scrollToTarget(scrollOf(i))
+
+  // The cards move sideways, so a sideways swipe moves them too, by scrolling the
+  // page. The stage has touch-action: pan-y, so the browser keeps vertical swipes
+  // for itself and cancels the pointer when one starts.
+  const swipe = useRef(null)
+  const onPointerDown = (e) => {
+    if (e.pointerType === 'mouse' || !e.isPrimary || 'zooming' in stage.current.dataset) return
+    const first = scrollOf(0)
+    const phase = (window.scrollY - first) / (scrollOf(1) - first)
+    swipe.current = { id: e.pointerId, x: e.clientX, y: e.clientY, from: phase, phase, active: false }
+  }
+  const onPointerMove = (e) => {
+    const s = swipe.current
+    if (s?.id !== e.pointerId) return
+    const dx = e.clientX - s.x
+    if (!s.active) {
+      if (Math.abs(dx) < SWIPE_START || Math.abs(dx) < Math.abs(e.clientY - s.y)) return
+      s.active = true
+      s.x = e.clientX // start from here, without a jump
+      return
+    }
+    // A little give past the ends, more only if the reel already was there.
+    s.phase = gsap.utils.clamp(
+      Math.min(s.from, -0.2),
+      Math.max(s.from, LAST + 0.2),
+      s.from - dx / (window.innerWidth * SWIPE_CARD),
+    )
+    dragTo(scrollOf(s.phase))
+  }
+  const onPointerEnd = (e) => {
+    const s = swipe.current
+    if (s?.id !== e.pointerId) return
+    swipe.current = null
+    if (!s.active) return
+    // Even a short flick moves on by one card.
+    const moved = s.phase - s.from
+    let next = Math.round(s.phase)
+    if (moved > 0.08) next = Math.max(next, Math.floor(s.from + 0.5) + 1)
+    if (moved < -0.08) next = Math.min(next, Math.ceil(s.from - 0.5) - 1)
+    // Lenis stops any running scroll on the touchend that follows, so wait for it to pass.
+    setTimeout(() => {
+      if (stage.current && !swipe.current) scrollToTarget(scrollOf(gsap.utils.clamp(0, LAST, next)), 0, 0.7)
+    }, 30)
   }
 
   // Pulled up over the end of the process section, so the reel is already in
@@ -209,7 +257,14 @@ function CoilReel({ onPick }) {
   return (
     <section ref={root} className="relative -mt-[100svh] h-[620svh]">
       <span id="primeri" className="absolute top-[92svh]" />
-      <div ref={stage} className="reel-stage sticky top-0 h-svh overflow-hidden">
+      <div
+        ref={stage}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerEnd}
+        onPointerCancel={onPointerEnd}
+        className="reel-stage sticky top-0 h-svh touch-pan-y overflow-hidden"
+      >
         <h2
           data-headline
           aria-label="Pet dizajnov. Eden bo vaš."
