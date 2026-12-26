@@ -145,6 +145,8 @@ export default function Contact({ ref }) {
           aria-label="Povpraševanje"
           className="grid content-start gap-px border border-line bg-line sm:grid-cols-2"
         >
+          {/* Hidden from people; bots fill it in and Formspree then drops the message. */}
+          <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
           <Field name="name" label="Ime in priimek" error={errors.name}>
             <input {...control('name')} type="text" autoComplete="name" required className="field-control" />
           </Field>
