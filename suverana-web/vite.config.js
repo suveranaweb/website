@@ -5,5 +5,6 @@ import { demos } from './tools/demos.js'
 import { seo } from './tools/seo.js'
 
 export default defineConfig({
+  build: { rolldownOptions: { input: ['index.html', 'politika-zasebnosti/index.html'] } },
   plugins: [react(), tailwindcss(), seo(), demos()],
 })

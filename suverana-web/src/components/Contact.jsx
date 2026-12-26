@@ -183,6 +183,13 @@ export default function Contact({ ref }) {
             <button type="submit" aria-disabled={status === 'sending'} className="btn btn-primary">
               {status === 'sending' ? 'Pošiljanje …' : 'Pošljite povpraševanje'}
             </button>
+            <p className="max-w-[44ch] text-sm text-muted">
+              Podatke uporabimo za odgovor na povpraševanje. Več v{' '}
+              <a href="/politika-zasebnosti/" className="underline underline-offset-4 hover:text-paper">
+                politiki zasebnosti
+              </a>
+              .
+            </p>
             <p role="alert" className="text-sm text-error">
               {status === 'failed' && 'Pošiljanje ni uspelo. Poskusite znova čez nekaj trenutkov.'}
             </p>

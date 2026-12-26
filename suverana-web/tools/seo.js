@@ -97,7 +97,13 @@ export function seo() {
     },
     transformIndexHtml: {
       order: 'post',
-      async handler(html) {
+      async handler(html, { path }) {
+        if (path !== '/index.html') {
+          // Other pages carry their own tags.
+          const blank = html.match(/\[[A-ZČŠŽ][^\]<]*\]/g)
+          if (building && blank) throw new Error(`Fill in ${path}: ${blank.join(', ')}`)
+          return
+        }
         const tags = [...HEAD]
         html = html.replace(/<title>.*<\/title>/, () => `<title>${TITLE}</title>`)
         if (building) {

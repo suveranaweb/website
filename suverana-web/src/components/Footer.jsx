@@ -1,6 +1,6 @@
 // Placeholder links: set href once the pages exist.
 const LINKS = [
-  { label: 'Politika zasebnosti', href: null },
+  { label: 'Politika zasebnosti', href: '/politika-zasebnosti/' },
   { label: 'Pogoji uporabe', href: null },
 ]
 
